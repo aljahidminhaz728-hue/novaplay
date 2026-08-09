@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPlay — Mobile Game Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080a12;--panel:#111522;--panel2:#171b2b;--text:#f5f7ff;--muted:#9299b5;--accent:#8b5cf6;--accent2:#22d3ee}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 80% 0%,#21164a 0,#080a12 38%),var(--bg);color:var(--text);min-height:100vh}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202538;position:sticky;top:0;background:rgba(8,10,18,.78);backdrop-filter:blur(16px);z-index:10}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--accent2)}
+.navlinks{display:flex;gap:25px;color:#b7bdd3;font-size:14px}.navlinks a:hover{color:#fff}
+.navbtn{background:#fff;color:#080a12;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+.hero{margin:36px 0 48px;min-height:390px;border:1px solid #2a3046;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(9,11,20,.98) 0%,rgba(9,11,20,.86) 43%,rgba(9,11,20,.18) 100%),linear-gradient(135deg,#171d35,#47208d 55%,#0ea5b7)}
+.hero:after{content:"";position:absolute;right:7%;bottom:-100px;width:390px;height:390px;border-radius:50%;background:#a855f7;filter:blur(85px);opacity:.3}
+.hero-content{position:relative;z-index:1;padding:62px 7%;max-width:650px}
+.badge{display:inline-block;padding:7px 11px;border:1px solid #ffffff2c;border-radius:999px;background:#ffffff0d;color:#bdefff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(42px,6vw,72px);line-height:.95;margin:18px 0}.gradient{background:linear-gradient(90deg,#fff,#a78bfa,#67e8f9);-webkit-background-clip:text;color:transparent}
+.hero p{color:#b5bad0;line-height:1.7;max-width:520px}.hero-actions{display:flex;gap:12px;margin-top:28px}.primary,.secondary{padding:13px 18px;border-radius:11px;border:1px solid #ffffff18;font-weight:800;cursor:pointer}.primary{background:linear-gradient(90deg,var(--accent),#6d5dfc);color:#fff}.secondary{background:#ffffff0a;color:#fff}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 18px}.section-head h2{font-size:24px}.section-head span{color:var(--muted);font-size:13px}
+.search{display:flex;gap:10px;margin:20px 0 30px}.search input{flex:1;background:#101421;border:1px solid #262c40;color:#fff;border-radius:12px;padding:14px 16px;outline:none}.search input:focus{border-color:#6d5dfc}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}.cat{background:#111522;border:1px solid #252b3e;color:#aeb5cb;padding:9px 13px;border-radius:999px;cursor:pointer}.cat.active,.cat:hover{background:#6d5dfc;color:#fff;border-color:#6d5dfc}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:linear-gradient(180deg,#141929,#0f1320);border:1px solid #242a3d;border-radius:17px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#514a85;box-shadow:0 15px 40px #0005}.cover{height:175px;display:flex;align-items:end;padding:14px;font-size:26px;font-weight:900;letter-spacing:-1px;position:relative;overflow:hidden}.cover:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-35px;top:-35px;background:#fff2;filter:blur(2px)}.cover span{position:relative;z-index:1;text-shadow:0 3px 15px #000}
+.c1{background:linear-gradient(135deg,#111827,#7c3aed,#06b6d4)}.c2{background:linear-gradient(135deg,#172554,#2563eb,#22d3ee)}.c3{background:linear-gradient(135deg,#2b102e,#db2777,#fb7185)}.c4{background:linear-gradient(135deg,#17251a,#16a34a,#a3e635)}.c5{background:linear-gradient(135deg,#24120b,#ea580c,#facc15)}.c6{background:linear-gradient(135deg,#111827,#334155,#a78bfa)}.c7{background:linear-gradient(135deg,#20120d,#b45309,#f59e0b)}.c8{background:linear-gradient(135deg,#101827,#0f766e,#2dd4bf)}
+.card-body{padding:14px}.title{font-weight:800}.meta{display:flex;justify-content:space-between;color:#858da8;font-size:12px;margin-top:7px}.price{color:#67e8f9;font-weight:800}.card button{width:100%;margin-top:13px;padding:10px;border-radius:9px;border:1px solid #30374e;background:#1b2030;color:#fff;font-weight:800;cursor:pointer}.card button:hover{background:#6d5dfc;border-color:#6d5dfc}
+footer{margin-top:70px;border-top:1px solid #202538;padding:28px 0;color:#737b97;font-size:13px;display:flex;justify-content:space-between}
+.empty{text-align:center;color:#737b97;padding:50px;display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{min-height:440px}.hero-content{padding:45px 8%}.hero-actions{flex-direction:column}.search{flex-direction:column}footer{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<nav><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="logo" href="#">NOVA<span>PLAY</span></a><div class="navlinks"><a href="#games">Games</a><a href="#categories">Categories</a><a href="#about">About</a></div><button class="navbtn" onclick="showCart()">Cart <span id="cartCount">0</span></button></div></nav>
+
+<main class="container">
+<section class="hero">
+<div class="hero-content">
+<span class="badge">Next-gen mobile gaming</span>
+<h1>PLAY<br><span class="gradient">WITHOUT LIMITS.</span></h1>
+<p>Discover a curated collection of mobile games. Find your next favorite adventure, racing challenge, or multiplayer battle.</p>
+<div class="hero-actions"><a class="primary" href="#games">Explore Games</a><button class="secondary" onclick="alert('Welcome to NovaPlay!')">Learn More</button></div>
+</div>
+</section>
+
+<section id="games">
+<div class="section-head"><h2>Featured Games</h2><span id="resultCount"></span></div>
+<div class="search"><input id="search" placeholder="Search games..." oninput="renderGames()"></div>
+<div class="categories" id="categories">
+<button class="cat active" onclick="filterCat('All',this)">All</button><button class="cat" onclick="filterCat('Action',this)">Action</button><button class="cat" onclick="filterCat('Racing',this)">Racing</button><button class="cat" onclick="filterCat('Adventure',this)">Adventure</button><button class="cat" onclick="filterCat('Puzzle',this)">Puzzle</button>
+</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty">No games found. Try another search.</div>
+</section>
+
+<section id="about" style="margin-top:65px;padding:30px;border:1px solid #252b3e;border-radius:18px;background:#0e1220">
+<h2 style="margin-bottom:10px">Why NovaPlay?</h2><p style="color:#9299b5;line-height:1.7">A clean, fast and mobile-friendly game store concept. This demo uses local JavaScript data, so you can customize games, prices and download links without a paid backend.</p>
+</section>
+</main>
+
+<footer class="container"><span>© 2026 NovaPlay</span><span>Built for gamers • Free demo</span></footer>
+
+<script>
+const games=[
+{name:"Neon Rush",cat:"Racing",price:"Free",rating:"4.8",cover:"c1",icon:"⚡"},
+{name:"Sky Legends",cat:"Adventure",price:"$2.99",rating:"4.9",cover:"c2",icon:"☁"},
+{name:"Cyber Arena",cat:"Action",price:"$1.99",rating:"4.7",cover:"c3",icon:"◈"},
+{name:"Wild Quest",cat:"Adventure",price:"Free",rating:"4.6",cover:"c4",icon:"🌿"},
+{name:"Turbo Strike",cat:"Racing",price:"$0.99",rating:"4.5",cover:"c5",icon:"🏎"},
+{name:"Void Runner",cat:"Action",price:"$2.49",rating:"4.8",cover:"c6",icon:"✦"},
+{name:"Puzzle Forge",cat:"Puzzle",price:"Free",rating:"4.7",cover:"c7",icon:"◆"},
+{name:"Ocean Drift",cat:"Racing",price:"$1.49",rating:"4.6",cover:"c8",icon:"◒"}
+];
+let category="All",cart=0;
+function filterCat(c,el){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderGames()}
+function renderGames(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=games.filter(g=>(category==="All"||g.cat===category)&&g.name.toLowerCase().includes(q));
+ document.getElementById('resultCount').textContent=list.length+" games";
+ document.getElementById('empty').style.display=list.length?"none":"block";
+ document.getElementById('grid').innerHTML=list.map(g=>`<article class="card"><div class="cover ${g.cover}"><span>${g.icon} ${g.name}</span></div><div class="card-body"><div class="title">${g.name}</div><div class="meta"><span>${g.cat} • ⭐ ${g.rating}</span><span class="price">${g.price}</span></div><button onclick="addCart('${g.name}')">${g.price==="Free"?"Download":"Buy & Download"}</button></div></article>`).join('');
+}
+function addCart(name){cart++;document.getElementById('cartCount').textContent=cart;alert(name+" added! Checkout can be connected later.");}
+function showCart(){alert(cart?`You have ${cart} item(s) in your cart.`:"Your cart is empty.");}
+renderGames();
+</script>
+</body>
+</html>
